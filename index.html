@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlorDex México - Catálogo Comercial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="language-switcher">
+            <button onclick="changeLanguage('es')" class="lang-btn">ES</button>
+            <button onclick="changeLanguage('en')" class="lang-btn">EN</button>
+            <button onclick="changeLanguage('fr')" class="lang-btn">FR</button>
+        </div>
+        <h1 data-i18n="ui.title">FLORES</h1>
+        <p data-i18n="ui.subtitle">las más vendidas de todo México</p>
+    </header>
+
+    <main>
+        <!-- Sección de Enciclopedia -->
+        <section id="flordex">
+            
+            <!-- Ficha técnica interactiva con imagen -->
+            <div id="flowerDetailsContainer" class="details-panel" style="display: none;">
+                <div class="details-content" onclick="event.stopPropagation()">
+                    <img id="modalImg" src="" alt="" class="flower-big-img">
+                    <div class="details-info">
+                        <button class="close-panel" onclick="closeDetails()">&times;</button>
+                        <h2 id="modalTitle"></h2>
+                        <span id="modalScientific" class="flower-scientific"></span>
+                        
+                        <div class="info-scroll">
+                            <div class="info-grid">
+                                <div class="data-card">
+                                    <label id="modalOriginLabel"></label>
+                                    <span id="modalOrigin"></span>
+                                </div>
+                                <div class="data-card">
+                                    <label id="modalSymbolLabel"></label>
+                                    <span id="modalSymbol"></span>
+                                </div>
+                            </div>
+
+                            <h3 id="modalCareTitle" class="section-title"></h3>
+                            <div id="modalCare" class="care-text"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="flowerGallery" class="flower-grid">
+                <!-- Las flores se cargarán aquí dinámicamente -->
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

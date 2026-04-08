@@ -1,0 +1,337 @@
+:root {
+    --primary-green: #2d6a4f;
+    --light-green: #d8f3dc;
+    --accent-color: #ffb703;
+    --text-color: #1b4332;
+    --bg-color: #ffd9e3; /* Nuevo rosa solicitado */
+}
+
+body { 
+    font-family: 'Inter', 'Segoe UI', sans-serif; 
+    background-color: var(--bg-color); 
+    color: var(--text-color); 
+    margin: 0; 
+    padding: 20px; 
+}
+
+header { 
+    text-align: center; 
+    margin-bottom: 60px; 
+    padding-top: 40px;
+    position: relative;
+}
+
+.language-switcher {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.lang-btn {
+    background: transparent;
+    border: 1px solid var(--primary-green);
+    color: var(--primary-green);
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.lang-btn:hover {
+    background: var(--primary-green);
+    color: white;
+}
+
+h1 { 
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    color: var(--primary-green); /* Fallback */
+    background: linear-gradient(135deg, var(--primary-green), #52b788, var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text; /* Propiedad estándar añadida */
+    -webkit-text-fill-color: transparent;
+    animation: titleEntrance 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+header p {
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 15px;
+    font-weight: 400;
+}
+
+@keyframes titleEntrance {
+    from { opacity: 0; transform: translateY(-20px); letter-spacing: 25px; }
+    to { opacity: 1; transform: translateY(0); letter-spacing: 12px; }
+}
+
+/* Galería Interactiva */
+.flower-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 25px; 
+    margin-bottom: 50px; 
+}
+
+.flower-card { 
+    background: #fffafa; /* Rosa muy suave para las tarjetas */
+    border-radius: 20px; 
+    padding: 25px; 
+    border: 2px solid #fce4ec; 
+    cursor: pointer; 
+    text-align: center; 
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.flower-card:hover { 
+    transform: translateY(-10px) scale(1.05); 
+    border-color: var(--primary-green); 
+    box-shadow: 0 15px 30px rgba(45, 106, 79, 0.15);
+    background: var(--light-green);
+}
+
+.flower-card .card-img-container {
+    width: 100%;
+    height: 180px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    background: #e9ecef;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.flower-card .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.flower-card:hover .card-img {
+    transform: scale(1.15);
+}
+
+.flower-card strong {
+    font-size: 1.2rem;
+    color: var(--primary-green);
+    margin-bottom: 4px;
+}
+
+/* Contenedor Modal (Fondo) */
+.details-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0); 
+    display: flex; /* Cambiado de none a flex permanente */
+    visibility: hidden; /* Usar visibility para mejor performance */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    padding: 20px;
+    transition: all 0.4s ease, visibility 0.4s;
+    will-change: backdrop-filter, background-color;
+}
+
+.details-panel.active {
+    visibility: visible;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Modal Editorial Profesional */
+.details-content {
+    background: linear-gradient(160deg, #ffdae5 0%, #fffafa 100%); 
+    border-radius: 32px; 
+    max-width: 1200px; 
+    width: 95%;
+    max-height: 92vh; 
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    transform: translateY(30px) scale(0.98); /* Reducido para suavidad */
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1); /* Curva más suave */
+    box-shadow: 0 40px 80px rgba(0,0,0,0.45);
+    will-change: transform, opacity;
+}
+
+.details-panel.active .details-content {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* Animaciones de Cascada para el contenido interno */
+.details-info h2, 
+.flower-scientific, 
+.info-grid, 
+.section-title, 
+.care-text {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.details-panel.active h2 { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+.details-panel.active .flower-scientific { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+.details-panel.active .info-grid { transition-delay: 0.35s; opacity: 1; transform: translateY(0); }
+.details-panel.active .section-title { transition-delay: 0.45s; opacity: 1; transform: translateY(0); }
+.details-panel.active .care-text { transition-delay: 0.55s; opacity: 1; transform: translateY(0); }
+
+/* La imagen entra desde el lateral */
+.flower-big-img {
+    width: 45%; /* Aumentado de 40% */
+    height: auto;
+    object-fit: contain;
+    background: #fff5f7; /* Rosa pálido muy bajo para el contenedor de imagen */
+    transform: translateX(-20px);
+    opacity: 0;
+    transition: all 0.6s ease 0.1s;
+}
+
+.details-panel.active .flower-big-img {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.details-info {
+    flex: 1;
+    padding: 50px;
+    background: transparent; /* Permitimos ver el degradado del padre */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+.details-info h2 { 
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: #1a1a1a;
+    margin: 0 0 5px 0;
+    letter-spacing: -1px;
+}
+
+.flower-scientific {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    display: block;
+}
+
+/* Área de contenido con scroll */
+.info-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 15px;
+}
+
+.info-scroll::-webkit-scrollbar { width: 6px; }
+.info-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+.info-scroll::-webkit-scrollbar-thumb { background: var(--primary-green); border-radius: 10px; }
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.data-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-green);
+}
+
+.data-card label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--primary-green);
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.data-card span {
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.4;
+}
+
+.section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 20px 0 10px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #eee;
+}
+
+.care-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #444;
+}
+
+/* Botón de cierre elegante */
+.close-panel {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: #ffffff;
+    color: #e63946;
+    border: 2px solid #e63946;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.4rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(230, 57, 70, 0.15);
+    line-height: 0;
+    padding: 0;
+}
+
+.close-panel:hover {
+    background: #e63946;
+    color: #ffffff;
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 6px 15px rgba(230, 57, 70, 0.3);
+}
+
+@media (max-width: 850px) {
+    .details-content { flex-direction: column; max-height: 95vh; }
+    .flower-big-img { width: 100%; height: 250px; }
+    .details-info { padding: 30px; }
+    .info-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 3rem; letter-spacing: 6px; }
+}
